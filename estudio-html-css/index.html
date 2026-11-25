@@ -1,0 +1,173 @@
+<!DOCTYPE html> <!-- Indica HTML5; sin esto el navegador puede usar un modo antiguo. -->
+<html lang="es"> <!-- Idioma del documento para lectores de pantalla y buscadores. -->
+<head> <!-- Información del documento que no forma parte del contenido visible. -->
+    <meta charset="UTF-8"> <!-- Permite tildes y ñ correctamente. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajusta el ancho inicial al dispositivo. -->
+    <title>Apuntes HTML y CSS | S01-S07</title> <!-- Nombre de la pestaña. -->
+    <link rel="stylesheet" href="css/reset.css"> <!-- Primero eliminamos algunos estilos por defecto. -->
+    <link rel="stylesheet" href="css/main.css"> <!-- Después aplicamos nuestros estilos. href es la ruta relativa. -->
+</head>
+<body> <!-- Todo el contenido visible. -->
+    <header> <!-- Cabecera semántica de la web. -->
+        <h1>HTML y CSS: guía de estudio</h1> <!-- Título principal único. -->
+        <p>0373 · Lenguajes de marcas · Sesiones 01 a 07</p> <!-- Párrafo descriptivo. -->
+    </header>
+    <nav> <!-- Contenedor semántico de navegación. -->
+        <ul> <!-- Lista sin numeración; CSS convierte sus elementos en menú horizontal. -->
+            <li><a href="#s01">S01 HTML</a></li> <!-- li es un elemento de lista; a enlaza con el id s01. -->
+            <li><a href="#s02">S02 Estructura</a></li>
+            <li><a href="#s03">S03 CSS</a></li>
+            <li><a href="#s04">S04 Cajas</a></li>
+            <li><a href="#s05">S05 Flex</a></li>
+            <li><a href="#s06">S06 Grid</a></li>
+            <li><a href="#s07">S07 Formularios</a></li>
+        </ul>
+    </nav>
+    <main class="wrapper"> <!-- Contenido principal. class permite reutilizar una regla CSS. -->
+        <section id="s01"> <!-- Sección temática; id identifica un elemento de forma única. -->
+            <h2>S01 · HTML básico</h2> <!-- Segundo nivel de la jerarquía. -->
+            <p>HTML define la estructura, no la apariencia. Una etiqueta puede contener texto, atributos y otras etiquetas.</p>
+            <h3>Texto y enlaces</h3> <!-- Subapartado de h2. -->
+            <p>Esto es <strong>importante</strong> y esto tiene <em>énfasis</em>.</p> <!-- strong da importancia; em da énfasis, normalmente cursiva. -->
+            <p><a href="https://developer.mozilla.org/es/">Documentación MDN</a></p> <!-- href indica el destino del enlace. -->
+            <img src="img/ejemplo.webp" alt="Aceite de oliva" loading="lazy" class="foto"> <!-- src: ruta; alt: descripción accesible; lazy: carga diferida (extra S01). -->
+            <h3>Listas</h3>
+            <ul> <!-- Lista no ordenada, con viñetas por defecto. -->
+                <li>HTML: estructura</li>
+                <li>CSS: presentación</li>
+            </ul>
+            <ol> <!-- Lista ordenada, numerada automáticamente. -->
+                <li>Crear el HTML</li>
+                <li>Enlazar el CSS</li>
+            </ol>
+        </section>
+        <section id="s02">
+            <h2>S02 · Contenedores, semántica y multimedia</h2>
+            <article class="card"> <!-- Artículo: contenido con sentido independiente. -->
+                <h3>Block e inline</h3>
+                <div class="caja">Un div agrupa contenido y normalmente ocupa una línea propia.</div> <!-- Contenedor genérico de bloque. -->
+                <p>Un <span class="destacado">span agrupa texto</span> sin iniciar una línea nueva.</p> <!-- Contenedor genérico en línea. -->
+            </article>
+            <aside class="card"> <!-- Información complementaria al tema principal. -->
+                <p>Las etiquetas semánticas ayudan a entender la estructura: header, nav, main, section, article, aside y footer.</p>
+            </aside>
+            <h3>Tabla</h3>
+            <table> <!-- Agrupa filas y celdas de datos. -->
+                <thead> <!-- Cabecera de la tabla. -->
+                    <tr><th>Etiqueta</th><th>Uso</th></tr> <!-- tr: fila; th: celda de encabezado. -->
+                </thead>
+                <tbody> <!-- Cuerpo de datos. -->
+                    <tr><td>div</td><td>Bloque genérico</td></tr> <!-- td: celda normal. -->
+                    <tr><td>span</td><td>Texto en línea</td></tr>
+                </tbody>
+            </table>
+            <h3>Multimedia</h3>
+            <!-- video y audio muestran reproductores; controls añade sus controles; source indica el archivo y tipo. Los ejemplos están comentados porque el ZIP no aporta esos archivos. -->
+            <!-- <video controls><source src="video.mp4" type="video/mp4"></video> -->
+            <!-- <audio controls><source src="audio.mp3" type="audio/mpeg"></audio> -->
+            <p>video: reproductor de vídeo. audio: reproductor de sonido. source: origen del archivo multimedia. Ejemplos en los comentarios HTML.</p>
+        </section>
+        <section id="s03">
+            <h2>S03 · Selectores y propiedades CSS</h2>
+            <p>El CSS externo se enlaza con link; el interno se escribe en style dentro de head; el inline usa el atributo style. Aquí usamos CSS externo.</p>
+            <p class="destacado">Selector de clase: .destacado. Se puede reutilizar.</p>
+            <p id="unico">Selector de ID: #unico. Identifica un elemento.</p>
+            <div class="caja hover">Pasa el ratón por encima: selector :hover.</div>
+            <p>Unidades: px (píxeles CSS), rem (tamaño de fuente raíz), em (tamaño de fuente relativo), % (depende de la propiedad), vw y vh (ancho y alto de la ventana).</p>
+        </section>
+        <section id="s04">
+            <h2>S04 · Reset y modelo de caja</h2>
+            <div class="modelo">Contenido → padding → border → margin</div> <!-- CSS muestra el relleno, borde y margen. -->
+            <p>Padding es espacio interior; margin es espacio exterior; border rodea la caja. Con border-box, width incluye contenido, padding y borde, pero no margin.</p>
+            <div class="fondo"></div> <!-- Caja vacía: la imagen de fondo procede del CSS. -->
+            <p>La imagen de fondo usa cover y attachment fixed para el ejemplo de parallax de S04.</p>
+        </section>
+        <section id="s05">
+            <h2>S05 · Display y Flexbox</h2>
+            <div class="flex-demo"> <!-- Contenedor padre flex: organiza sus hijos en una dimensión. -->
+                <div class="caja crecer">flex: 1</div> <!-- Ocupa una parte del espacio libre. -->
+                <div class="caja crecer-doble">flex: 2</div> <!-- Recibe más espacio libre. -->
+                <div class="caja">Normal</div>
+            </div>
+            <p>Flexbox coloca los hijos en una fila por defecto. justify-content alinea en el eje principal y align-items en el transversal. margin: 0 auto centra una caja con ancho definido.</p>
+            <span class="bloque-inline">inline-block</span> <!-- Permite dimensiones sin obligar a iniciar una línea nueva. -->
+            <span class="bloque-inline">Otro elemento</span>
+            <p class="oculto">Este párrafo no aparece porque tiene display: none.</p> <!-- Sigue en el HTML, pero no ocupa espacio visual. -->
+        </section>
+        <section id="s06">
+            <h2>S06 · CSS Grid</h2>
+            <div class="grid-demo"> <!-- Grid organiza los hijos en filas y columnas. -->
+                <div class="caja">1fr</div>
+                <div class="caja">2fr</div>
+                <div class="caja">1fr</div>
+                <div class="caja ancho">Ocupo dos columnas</div>
+                <div class="caja fila">Fila 2</div>
+            </div>
+            <p>fr reparte el espacio disponible. grid-column y grid-row posicionan elementos usando líneas de la cuadrícula.</p>
+            <div class="grid-auto"> <!-- Grid que adapta el número de columnas al espacio disponible. -->
+                <div class="caja">Tarjeta A</div><div class="caja">Tarjeta B</div><div class="caja">Tarjeta C</div>
+            </div>
+            <p>repeat(auto-fit, minmax(200px, 1fr)) crea tantas columnas como quepan, de mínimo 200px y máximo una fracción.</p>
+            <div class="grid-areas"> <!-- Distribución por nombres. -->
+                <div class="caja zona-a">Cabecera</div><div class="caja zona-b">Principal</div><div class="caja zona-c">Lateral</div>
+            </div>
+        </section>
+        <section id="s07">
+            <h2>S07 · Formularios HTML</h2>
+            <p>Ejemplo de práctica: usa datos inventados. No hay servidor ni almacenamiento. Enviar solo demuestra la validación del navegador y la navegación al propio documento.</p>
+            <form action="#s07" method="get"> <!-- form agrupa campos; action: destino; get: envía los campos con name en la URL. -->
+                <div class="form-group"> <!-- Agrupa etiqueta y campo para aplicar separación común. -->
+                    <label for="nombre" class="is-required">Nombre</label> <!-- for debe coincidir con el id del input. -->
+                    <input type="text" id="nombre" name="nombre" required> <!-- text: texto; name: clave enviada; required: obligatorio. -->
+                </div>
+                <div class="form-group">
+                    <label for="correo">Correo de ejemplo</label>
+                    <input type="email" id="correo" name="correo"> <!-- email valida un formato básico de correo. -->
+                </div>
+                <div class="form-group">
+                    <label for="clave">Contraseña ficticia (no se envía)</label>
+                    <input type="password" id="clave"> <!-- Oculta visualmente los caracteres. Sin name no se envía. -->
+                </div>
+                <div class="form-group">
+                    <label for="edad">Edad</label>
+                    <input type="number" id="edad" name="edad" min="0" max="120"> <!-- number: número; min y max limitan valores válidos. -->
+                </div>
+                <div class="form-group">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" name="fecha"> <!-- Selector de fecha. -->
+                </div>
+                <div class="form-group">
+                    <label for="hora">Fecha y hora</label>
+                    <input type="datetime" id="hora" name="hora"> <!-- datetime figura en el temario, pero es obsoleto: los navegadores actuales lo suelen mostrar como texto. -->
+                </div>
+                <div class="form-group">
+                    <label for="sesion">Sesión favorita</label>
+                    <select id="sesion" name="sesion"> <!-- Lista desplegable; option es cada alternativa. -->
+                        <option value="html">HTML</option> <!-- value es el dato enviado. -->
+                        <option value="css">CSS</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <p>Plataforma (solo una)</p>
+                    <input type="radio" id="pc" name="plataforma" value="pc"><label for="pc" class="inline">PC</label> <!-- Mismo name: selección exclusiva. -->
+                    <input type="radio" id="movil" name="plataforma" value="movil"><label for="movil" class="inline">Móvil</label>
+                </div>
+                <div class="form-group">
+                    <p>Temas (varios)</p>
+                    <input type="checkbox" id="html" name="html" value="si"><label for="html" class="inline">HTML</label> <!-- Checkbox permite selección independiente. -->
+                    <input type="checkbox" id="css" name="css" value="si"><label for="css" class="inline">CSS</label>
+                </div>
+                <div class="form-group">
+                    <label for="comentarios">Comentarios ficticios</label>
+                    <textarea id="comentarios" name="comentarios"></textarea> <!-- Campo de texto de varias líneas. -->
+                </div>
+                <button type="submit" class="btn">Enviar ejemplo</button> <!-- Intenta enviar y comprueba required, min, max, etc. -->
+                <button type="reset" class="btn">Limpiar</button> <!-- Recupera los valores iniciales de los campos. -->
+            </form>
+        </section>
+    </main>
+    <footer> <!-- Pie de página. -->
+        <p>Guía basada en los README y starters de S01–S07 de 01-core-students.</p>
+    </footer>
+</body> <!-- Fin del contenido visible. -->
+</html> <!-- Fin del documento. -->

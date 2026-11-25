@@ -1,0 +1,181 @@
+/* S03: variables globales. Cambiar un color aquí actualiza todas sus referencias. */
+:root {
+    --oscuro: #23364d; /* Color de cabecera y texto destacado. */
+    --claro: #eef2f7; /* Fondo general. */
+    --acento: #365f9d; /* Color de enlaces y botones. */
+    --borde: #bac9da; /* Color de contornos. */
+}
+body { /* Selector de etiqueta. */
+    font-family: Arial, Helvetica, sans-serif; /* Fuentes alternativas si la primera no está instalada. */
+    font-size: 1.1rem; /* Tamaño relativo a la raíz. */
+    color: var(--oscuro); /* Color del texto, recuperado de la variable. */
+    background-color: var(--claro); /* Fondo de la página. */
+}
+header, footer { /* Selector múltiple, evita duplicar reglas. */
+    background-color: var(--oscuro); /* Fondo oscuro. */
+    color: white; /* Contraste de lectura. */
+    padding: 2rem; /* Espacio interior en cuatro lados. */
+    text-align: center; /* Centra el texto, no la caja. */
+}
+h1 {
+    font-size: 2rem; /* Título mayor que el resto. */
+    font-weight: bold; /* Negrita. */
+}
+h2 {
+    font-size: 1.6rem; /* Segundo nivel visual. */
+    margin-bottom: 1rem; /* Separa título y contenido. */
+}
+h3 {
+    font-size: 1.3rem; /* Subtítulo de menor tamaño. */
+    margin-top: 1rem; /* Espacio exterior arriba. */
+}
+p { margin-bottom: 0.5rem; /* Separa párrafos. */ }
+a { color: var(--acento); /* Enlaces reconocibles. */ }
+a:active { color: black; /* Estado mientras se pulsa el enlace. */ }
+nav { background-color: var(--acento); /* Diferencia el menú. */ }
+nav ul { /* Selector descendiente: ul que estén dentro de nav. */
+    display: flex; /* Coloca los li en fila. */
+    justify-content: center; /* Centra los elementos en el eje principal. */
+    align-items: center; /* Alineación transversal. */
+    gap: 1rem; /* Separación entre elementos flex. */
+    list-style: none; /* Quita las viñetas del menú. */
+    padding: 1rem; /* Evita que los enlaces toquen los bordes. */
+}
+nav a {
+    color: white; /* Contraste con el fondo. */
+    text-decoration: none; /* Quita el subrayado del enlace. */
+}
+nav a:hover { text-decoration: underline; /* Identifica el enlace bajo el ratón. */ }
+.wrapper { /* Clase reutilizable. */
+    width: 90%; /* Ancho relativo al contenedor. */
+    max-width: 1000px; /* Limita líneas demasiado largas. */
+    margin: 2rem auto; /* Arriba/abajo 2rem, laterales automáticos: centrado. */
+}
+section {
+    background-color: white; /* Cada sesión tiene una superficie propia. */
+    border: 1px solid var(--borde); /* Grosor, estilo y color del borde. */
+    border-radius: 10px; /* Redondea las esquinas. */
+    padding: 1.5rem; /* Espacio entre borde y contenido. */
+    margin-bottom: 1rem; /* Separa sesiones. */
+}
+.foto { width: 300px; /* Ancho de ejemplo; max-width del reset limita el tamaño. */ }
+.card, .caja { /* Ambas clases comparten la presentación. */
+    background-color: var(--claro); /* Distingue las cajas. */
+    border: 1px solid var(--borde); /* Marca sus límites. */
+    padding: 1rem; /* Espacio interior. */
+    margin-bottom: 0.5rem; /* Espacio exterior inferior. */
+}
+.destacado { font-weight: bold; /* Clase: se aplica a cualquier elemento que la tenga. */ }
+#unico { font-style: italic; /* ID: selecciona solo el elemento identificado. */ }
+article > p { color: var(--acento); /* Hijo directo: no selecciona p dentro de otros contenedores. */ }
+.hover:hover { /* Clase combinada con pseudoclase. */
+    background-color: var(--oscuro); /* Cambia el fondo al pasar el ratón. */
+    color: white; /* Mantiene el contraste. */
+    cursor: pointer; /* Muestra la mano; por sí solo no crea un enlace. */
+}
+table { width: 100%; /* Ocupa todo el ancho disponible. */ }
+th, td {
+    border: 1px solid var(--borde); /* Delimita cada celda. */
+    padding: 0.5rem; /* Espacio interior. */
+    text-align: left; /* Alineación del texto a la izquierda. */
+}
+/* S04: modelo de caja y fondos. */
+.modelo {
+    width: 90%; /* Ancho total gracias a border-box. */
+    padding: 2rem; /* Relleno interior. */
+    border: 5px solid var(--acento); /* Borde visible. */
+    margin: 1rem auto; /* Separación exterior y centrado. */
+    background-color: var(--claro); /* Colorea contenido y relleno. */
+    box-shadow: 3px 3px 8px gray; /* Desplazamiento horizontal, vertical, desenfoque y color. */
+    outline: 1px solid gray; /* Contorno externo que no ocupa espacio de diseño. */
+}
+.fondo {
+    background-image: url('../img/ejemplo.webp'); /* Ruta relativa al archivo CSS, no al HTML. */
+    background-position: center; /* Centra la imagen. */
+    background-repeat: no-repeat; /* Evita repetirla en mosaico. */
+    background-size: cover; /* Cubre toda la caja, puede recortar la imagen. */
+    background-attachment: fixed; /* Fondo fijo respecto a la ventana; efecto parallax sencillo. */
+    height: 20vh; /* 20% de la altura de la ventana. */
+    width: 100%; /* Ancho del contenedor; evita desbordar la sección. */
+}
+/* S05: Display y Flexbox. */
+.flex-demo {
+    display: flex; /* Activa flex en el padre, afecta a sus hijos directos. */
+    gap: 1rem; /* Espacio entre hijos. */
+    align-items: center; /* Alinea en el eje transversal. */
+    justify-content: center; /* Centra en el eje principal si sobra espacio. */
+}
+.crecer { flex: 1; /* Abreviatura flex: reparte espacio con factor 1. */ }
+.crecer-doble { flex: 2; /* Factor 2; no garantiza el doble de ancho total por padding y otros factores. */ }
+.bloque-inline {
+    display: inline-block; /* Se mantiene en línea, pero admite ancho y alto. */
+    width: calc(50% - 1rem); /* Calcula el ancho restando espacio al 50%. Los espacios alrededor de - son necesarios. */
+    padding: 0.5rem; /* Espacio interior. */
+    background-color: var(--claro); /* Hace visible la caja. */
+}
+.oculto { display: none; /* Elimina la caja del diseño visual. */ }
+/* S06: Grid. */
+.grid-demo {
+    display: grid; /* Activa cuadrícula en el padre. */
+    grid-template-columns: 1fr 2fr 1fr; /* Tres columnas; reparte el espacio libre en 4 fracciones. */
+    grid-gap: 5px; /* Separación entre filas y columnas. */
+}
+.ancho { grid-column: 1 / span 2; /* Desde línea 1, ocupa dos columnas. */ }
+.fila { grid-row: 2; /* Coloca el elemento en la segunda fila. */ }
+.grid-auto {
+    display: grid; /* Nueva cuadrícula independiente. */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* repeat repite; auto-fit ajusta cantidad; minmax define mínimo y máximo. */
+    grid-gap: 1rem; /* Separación entre tarjetas. */
+}
+.grid-areas {
+    display: grid; /* Activa la distribución por áreas. */
+    grid-template-columns: 2fr 1fr; /* Dos columnas. */
+    grid-template-areas: "cabecera cabecera" "principal lateral"; /* Primera fila: cabecera ocupa las dos columnas. Segunda: dos áreas. */
+    grid-gap: 5px; /* Separación. */
+}
+.zona-a { grid-area: cabecera; /* Asigna el hijo al área llamada cabecera. */ }
+.zona-b { grid-area: principal; /* Asigna el área principal. */ }
+.zona-c { grid-area: lateral; /* Asigna el área lateral. */ }
+/* S07: formulario; basado en los selectores de la demo. */
+form {
+    width: 100%; /* Aprovecha el espacio disponible. */
+    max-width: 550px; /* Evita campos demasiado largos. */
+    margin: 0 auto; /* Centra el formulario. */
+    border: 2px solid var(--borde); /* Contorno. */
+    border-radius: 4px; /* Esquinas redondeadas. */
+    padding: 1rem; /* Espacio interno. */
+    background-color: var(--claro); /* Diferencia el formulario. */
+}
+.form-group { margin-bottom: 1rem; /* Separa cada grupo de campos. */ }
+label {
+    display: block; /* Sitúa la etiqueta encima del campo. */
+    margin-bottom: 0.35rem; /* Pequeño espacio inferior. */
+}
+.inline { display: inline; /* Sobrescribe display:block para etiquetas de radio y checkbox. */ }
+input, textarea, select {
+    border: 1px solid var(--borde); /* Contorno de campos. */
+    border-radius: 4px; /* Redondeo. */
+    color: var(--oscuro); /* Texto de los campos. */
+}
+input:not(input[type="radio"], input[type="checkbox"]), textarea, select { /* Excluye radio y checkbox para no estirarlos. [type] selecciona por atributo. */
+    width: 100%; /* Campos de ancho completo. */
+    font-size: 1.1rem; /* Tamaño de texto. */
+    line-height: 1.75rem; /* Altura de línea. */
+}
+input:focus { border-color: var(--acento); /* Campo que tiene el foco del teclado o ratón. */ }
+.btn {
+    display: block; /* Cada botón en su línea. */
+    width: 50%; /* Mitad del ancho del formulario. */
+    height: 2.5rem; /* Altura del botón. */
+    margin: 1rem auto; /* Centrado y separación exterior. */
+    border: 1px solid var(--oscuro); /* Contorno. */
+    border-radius: 8px; /* Redondeo. */
+    background-color: var(--acento); /* Fondo. */
+    color: white; /* Texto contrastado. */
+    cursor: pointer; /* Indica que es pulsable. */
+}
+.btn:hover { background-color: var(--oscuro); /* Cambio visual al pasar el ratón. */ }
+.is-required::after { /* Pseudoelemento utilizado ya en la demo S07. No añade un campo real. */
+    content: '*'; /* Genera un asterisco después de la etiqueta. */
+    color: red; /* Señala el campo obligatorio; required es quien valida realmente. */
+}

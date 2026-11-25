@@ -1,0 +1,17 @@
+/* Reset reducido basado en el reset del repositorio. Se carga antes de main.css. */
+*, *::before, *::after { /* Selector universal y pseudoelementos: aplica el modelo a todas las cajas. */
+    box-sizing: border-box; /* width y height incluyen padding y border. Sin esto, se pueden sumar al ancho. */
+}
+* { /* Todos los elementos. */
+    margin: 0; /* Quita los márgenes por defecto; luego añadimos los nuestros. */
+}
+body {
+    line-height: 1.5; /* Altura de línea: 1,5 veces el tamaño de la fuente. */
+}
+img, video { /* Selector múltiple: misma regla para ambos. */
+    display: block; /* Evita el espacio de línea típico de las imágenes inline. */
+    max-width: 100%; /* Impide que superen el ancho del contenedor. */
+}
+input, button, textarea, select {
+    font: inherit; /* Heredan la tipografía de su contenedor. */
+}
