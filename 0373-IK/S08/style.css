@@ -1,0 +1,49 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.blue, .yellow, .red{
+    padding: 1rem;
+} 
+
+.blue {
+    background-color: blue ;
+    border: 4px solid #bac9da;
+    position: relative;
+
+}
+
+.red {
+    background-color: red;
+    border: 4px solid #bac9da;
+
+}
+
+.yellow {
+    background-color: gold;
+    border: 4px solid #bac9da;
+}
+
+.yellow{
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.cards{
+    border: 4px solid #bac9da;
+    box-shadow: 0px 0px 10px #bac9da;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2em;
+    background-color: gray;
+    position: relative;
+ }
+.card > img{
+    width: 100%;
+}
